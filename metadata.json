@@ -1,0 +1,6 @@
+{
+  "name": "Design.com - AI Logo & Graphic Design Studio",
+  "description": "Create modern logos, full brand kits, business cards, and social graphics in seconds with AI logo generator, interactive editor, photorealistic mockups, and instant vector export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
