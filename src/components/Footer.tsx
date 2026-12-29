@@ -1,121 +1,144 @@
 import React from 'react';
-import { Sparkles, Heart, ShieldCheck, Download, Award } from 'lucide-react';
+import { Stamp, Layers, Maximize2, Download } from 'lucide-react';
+import { ActiveTab } from '../types';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onNavigate?: (tab: ActiveTab) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-white text-gray-500 text-xs border-t border-gray-100 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-white text-zinc-500 text-xs border-t border-zinc-200 pt-12 pb-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
-        
-        {/* Top 4 Key Value Props */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-10 border-b border-gray-100">
+        {/* Flash Stamp Machine Standards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-10 border-b border-zinc-200">
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-gray-100 text-black shrink-0">
-              <Sparkles className="w-4 h-4" />
+            <div className="p-2 rounded-lg bg-zinc-100 text-zinc-950 shrink-0">
+              <Stamp className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="font-bold text-gray-900 text-sm">AI Logo Generation</h4>
-              <p className="text-gray-500 text-xs mt-0.5">Instant high-resolution vector logos tailored to your brand identity.</p>
+              <h4 className="font-bold text-zinc-950 text-sm">Flash Machine Ready</h4>
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Flat single-color artwork built strictly for flash stamp exposure with zero shading or 3D effects.
+              </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-gray-100 text-black shrink-0">
-              <ShieldCheck className="w-4 h-4" />
+            <div className="p-2 rounded-lg bg-zinc-100 text-zinc-950 shrink-0">
+              <Layers className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="font-bold text-gray-900 text-sm">Full Commercial Rights</h4>
-              <p className="text-gray-500 text-xs mt-0.5">100% trademarkable design ownership for business registration.</p>
+              <h4 className="font-bold text-zinc-950 text-sm">6 Dedicated Ink Colors</h4>
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Choose from Black, Green, Blue, Violet, White, or Red ink pads — one pure color per stamp.
+              </p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-gray-100 text-black shrink-0">
+            <div className="p-2 rounded-lg bg-zinc-100 text-zinc-950 shrink-0">
+              <Maximize2 className="w-4 h-4" />
+            </div>
+            <div>
+              <h4 className="font-bold text-zinc-950 text-sm">Exact Physical Sizes</h4>
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Calibrated templates for 3 × 1 cm pen stamps, 2 × 5 cm, 3 × 3 cm seals, and custom dimensions.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-3">
+            <div className="p-2 rounded-lg bg-zinc-100 text-zinc-950 shrink-0">
               <Download className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="font-bold text-gray-900 text-sm">Vector SVG & PNG Export</h4>
-              <p className="text-gray-500 text-xs mt-0.5">Print-ready 300 DPI graphics for billboards, web, and merch.</p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-3">
-            <div className="p-2 rounded-lg bg-gray-100 text-black shrink-0">
-              <Award className="w-4 h-4" />
-            </div>
-            <div>
-              <h4 className="font-bold text-gray-900 text-sm">Complete Brand Kit</h4>
-              <p className="text-gray-500 text-xs mt-0.5">Business cards, social covers, and brand guidelines in one zip.</p>
+              <h4 className="font-bold text-zinc-950 text-sm">2K / 4K / 8K &amp; Vector SVG</h4>
+              <p className="text-zinc-500 text-xs mt-0.5">
+                Export clean black-and-white flash exposure films or high-DPI PNG and lossless SVG files.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Links Directory Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
-          
-          <div className="col-span-2 space-y-3">
+        {/* Directory */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-black text-white flex items-center justify-center font-bold">
-                <div className="w-3.5 h-3.5 border-2 border-white rounded-sm rotate-45" />
+              <div className="w-7 h-7 rounded-md bg-zinc-950 text-white flex items-center justify-center">
+                <Stamp className="w-3.5 h-3.5" />
               </div>
-              <span className="text-lg font-extrabold text-black uppercase tracking-tight font-['Plus_Jakarta_Sans']">
-                Design<span className="text-gray-400 font-normal">.com</span>
+              <span className="text-base font-extrabold text-zinc-950 uppercase tracking-tight">
+                SIGNLOGO<span className="text-zinc-400 font-normal">.IN</span>
               </span>
             </div>
-            <p className="text-gray-500 text-xs max-w-sm leading-relaxed">
-              Design.com is the world's leading AI logo generator and graphic design platform. Trusted by millions of startups, small businesses, and creators globally.
+            <p className="text-zinc-500 text-xs max-w-sm leading-relaxed">
+              www.signlogo.in custom flash stamp self-design portal. Design clean single-ink logos and rubber stamps for office, medical, legal, and packaging use.
             </p>
           </div>
 
           <div>
-            <h5 className="font-bold text-gray-900 mb-3">Design Tools</h5>
-            <ul className="space-y-2 text-gray-500">
-              <li><a href="#" className="hover:text-black transition-colors">AI Logo Maker</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Business Card Studio</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Brand Kit Generator</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Social Post Creator</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Favicon Generator</a></li>
+            <h5 className="font-bold text-zinc-950 mb-3">Studio Tools</h5>
+            <ul className="space-y-2 text-zinc-500">
+              <li>
+                <button type="button" onClick={() => onNavigate?.('studio')} className="hover:text-zinc-950 transition-colors">
+                  Flash Stamp Studio
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate?.('templates')} className="hover:text-zinc-950 transition-colors">
+                  Stamp Templates
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate?.('sizes')} className="hover:text-zinc-950 transition-colors">
+                  Stamp Size Guide (cm)
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate?.('previews')} className="hover:text-zinc-950 transition-colors">
+                  Paper Impression Previews
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate?.('orders')} className="hover:text-zinc-950 transition-colors">
+                  Track Order &amp; Unlock Files
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => onNavigate?.('admin')} className="hover:text-zinc-950 transition-colors font-semibold text-zinc-700">
+                  Owner Admin Panel
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h5 className="font-bold text-gray-900 mb-3">Industries</h5>
-            <ul className="space-y-2 text-gray-500">
-              <li><a href="#" className="hover:text-black transition-colors">Tech & AI Logos</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Real Estate Logos</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Food & Bakery Logos</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Fitness & Sports Logos</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Luxury & Fashion Logos</a></li>
+            <h5 className="font-bold text-zinc-950 mb-3">Popular Sizes</h5>
+            <ul className="space-y-2 text-zinc-500 font-mono tabular-nums">
+              <li>3 × 1 cm Pen Stamp</li>
+              <li>5 × 2 cm Address Rect</li>
+              <li>2 × 5 cm Vertical Stamp</li>
+              <li>3 × 3 cm Square Seal</li>
+              <li>4 × 4 cm Round Seal</li>
             </ul>
-          </div>
-
-          <div>
-            <h5 className="font-bold text-gray-900 mb-3">Company</h5>
-            <ul className="space-y-2 text-gray-500">
-              <li><a href="#" className="hover:text-black transition-colors">About Design.com</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Pricing Plans</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Reviews & Rating</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">Privacy & Terms</a></li>
-              <li><a href="#" className="hover:text-black transition-colors">24/7 Support</a></li>
-            </ul>
-          </div>
-
-        </div>
-
-        {/* Minimal Copyright Footer Bar */}
-        <div className="pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-[11px] font-bold text-gray-400 uppercase tracking-widest">
-          <div>© {new Date().getFullYear()} Design.com • All Rights Reserved</div>
-          <div className="flex items-center gap-6 my-2 sm:my-0">
-            <a href="#" className="hover:text-black transition-colors">Terms</a>
-            <a href="#" className="hover:text-black transition-colors">Privacy</a>
-            <a href="#" className="hover:text-black transition-colors">Cookies</a>
-            <a href="#" className="hover:text-black transition-colors">License</a>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-            <span>Systems Operational</span>
           </div>
         </div>
 
+        {/* Bottom Legal Line */}
+        <div className="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between text-[11px] font-semibold text-zinc-400 uppercase tracking-widest gap-2">
+          <div>© {new Date().getFullYear()} SIGNLOGO · WWW.SIGNLOGO.IN</div>
+          <div className="flex items-center gap-4">
+            <span>Single-Color Flash Stamp System</span>
+            <button
+              type="button"
+              onClick={() => onNavigate?.('admin')}
+              className="hover:text-zinc-950 transition-colors"
+            >
+              Admin Login
+            </button>
+          </div>
+        </div>
       </div>
     </footer>
   );

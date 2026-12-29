@@ -1,7 +1,8 @@
 import React from 'react';
-import { X, Heart, Trash2, Edit3, Download, Sparkles } from 'lucide-react';
+import { X, Heart, Trash2, Edit3 } from 'lucide-react';
 import { LogoData } from '../types';
 import { LogoRenderer } from './LogoRenderer';
+import { getInkColorOption } from '../data/iconsAndFonts';
 
 interface SavedLogosDrawerProps {
   isOpen: boolean;
@@ -21,84 +22,95 @@ export const SavedLogosDrawer: React.FC<SavedLogosDrawerProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/60 backdrop-blur-sm flex justify-end">
-      <div className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between overflow-hidden animate-in slide-in-from-right duration-300">
-        
-        {/* Drawer Header */}
-        <div className="p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-rose-50 text-rose-600">
-              <Heart className="w-5 h-5 fill-current" />
+    <div className="fixed inset-0 z-50 overflow-hidden bg-zinc-950/60 backdrop-blur-xs flex justify-end">
+      <div className="w-full max-w-md bg-white h-full border-l border-zinc-200 shadow-2xl flex flex-col justify-between overflow-hidden">
+        {/* Header */}
+        <div className="p-5 border-b border-zinc-200 flex items-center justify-between bg-zinc-50">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 rounded-lg bg-zinc-950 text-white">
+              <Heart className="w-4 h-4 fill-current" />
             </div>
             <div>
-              <h3 className="font-bold text-slate-900 text-base">Saved Favorite Logos</h3>
-              <p className="text-xs text-slate-500">{savedLogos.length} saved concept(s)</p>
+              <h3 className="font-bold text-zinc-950 text-sm">Saved Stamp Designs</h3>
+              <p className="text-xs text-zinc-500 tabular-nums">{savedLogos.length} saved</p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-200/60"
+            className="p-2 rounded-lg text-zinc-400 hover:text-zinc-950 hover:bg-zinc-200/60"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Drawer Body List */}
-        <div className="p-6 overflow-y-auto flex-1 space-y-4">
+        {/* Body */}
+        <div className="p-5 overflow-y-auto flex-1 space-y-4">
           {savedLogos.length === 0 ? (
-            <div className="text-center py-12 space-y-3">
-              <Heart className="w-12 h-12 text-slate-300 mx-auto" />
-              <p className="text-sm font-semibold text-slate-700">No saved logos yet</p>
-              <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                Click the heart icon on any logo card to save concepts for quick side-by-side comparison.
+            <div className="text-center py-12 space-y-2.5">
+              <Heart className="w-10 h-10 text-zinc-300 mx-auto" />
+              <p className="text-sm font-semibold text-zinc-800">No saved stamps yet</p>
+              <p className="text-xs text-zinc-500 max-w-xs mx-auto">
+                Click the heart icon on any stamp template to bookmark designs for comparison.
               </p>
             </div>
           ) : (
-            savedLogos.map((logo) => (
-              <div
-                key={logo.id}
-                className="p-4 rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition-all space-y-3"
-              >
-                <div onClick={() => onSelectLogo(logo)} className="cursor-pointer">
-                  <LogoRenderer logo={logo} className="h-36" />
-                </div>
+            savedLogos.map((logo) => {
+              const ink = getInkColorOption(logo.inkColorId);
+              return (
+                <div
+                  key={logo.id}
+                  className="p-3.5 rounded-xl border border-zinc-200 bg-white space-y-3"
+                >
+                  <div onClick={() => onSelectLogo(logo)} className="cursor-pointer">
+                    <LogoRenderer logo={logo} className="h-32 rounded-lg" />
+                  </div>
 
-                <div className="flex items-center justify-between text-xs font-bold pt-1">
-                  <span className="text-slate-900 truncate max-w-[160px]">{logo.companyName}</span>
+                  <div className="flex items-center justify-between text-xs pt-1">
+                    <div className="min-w-0">
+                      <div className="font-bold text-zinc-950 truncate max-w-[160px]">{logo.companyName}</div>
+                      <div className="text-[11px] font-mono text-zinc-500 tabular-nums">
+                        {logo.widthCm}×{logo.heightCm} cm · {ink.name}
+                      </div>
+                    </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => onSelectLogo(logo)}
-                      className="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition-colors flex items-center gap-1"
-                    >
-                      <Edit3 className="w-3.5 h-3.5" /> Edit
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => onSelectLogo(logo)}
+                        className="px-3 py-1.5 rounded-lg bg-zinc-950 text-white hover:bg-zinc-800 transition-colors flex items-center gap-1 font-semibold"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>Edit</span>
+                      </button>
 
-                    <button
-                      onClick={() => onRemoveLogo(logo.id)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
-                      title="Remove"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveLogo(logo.id)}
+                        className="p-1.5 rounded-lg text-zinc-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        title="Remove"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
 
-        {/* Drawer Footer */}
-        <div className="p-4 border-t border-slate-200 bg-slate-50">
+        {/* Footer */}
+        <div className="p-4 border-t border-zinc-200 bg-zinc-50">
           <button
+            type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-xs"
+            className="w-full py-2.5 rounded-lg bg-zinc-950 text-white font-semibold text-xs hover:bg-zinc-800"
           >
-            Close Saved Gallery
+            Close
           </button>
         </div>
-
       </div>
     </div>
   );

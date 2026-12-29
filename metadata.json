@@ -1,6 +1,6 @@
 {
-  "name": "Design.com - AI Logo & Graphic Design Studio",
-  "description": "Create modern logos, full brand kits, business cards, and social graphics in seconds with AI logo generator, interactive editor, photorealistic mockups, and instant vector export.",
+  "name": "SignLogo - Custom Flash Stamp & Flat Logo Studio (signlogo.in)",
+  "description": "Self-design crisp single-color flat logos and custom flash stamps (3x1 cm pen stamps, 2x5 cm, 3x3 cm, round seals) for signlogo.in with 2K/4K/8K PNG and Vector SVG export.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

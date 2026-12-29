@@ -1,5 +1,13 @@
 import React from 'react';
-import { Sparkles, Heart, Wand2, CreditCard, Layers, Share2, Compass } from 'lucide-react';
+import {
+  Eye,
+  Heart,
+  LayoutGrid,
+  Maximize2,
+  PackageSearch,
+  PenTool,
+  Stamp
+} from 'lucide-react';
 import { ActiveTab } from '../types';
 
 interface NavbarProps {
@@ -7,116 +15,146 @@ interface NavbarProps {
   setActiveTab: (tab: ActiveTab) => void;
   savedCount: number;
   onOpenSavedDrawer: () => void;
-  onTriggerAiGenerator: () => void;
+  onCreateNewStamp: () => void;
 }
+
+const MOBILE_TABS: { id: ActiveTab; label: string; Icon: React.ElementType }[] = [
+  { id: 'templates', label: 'Templates', Icon: LayoutGrid },
+  { id: 'studio', label: 'Studio', Icon: PenTool },
+  { id: 'sizes', label: 'Sizes', Icon: Maximize2 },
+  { id: 'previews', label: 'Previews', Icon: Eye },
+  { id: 'orders', label: 'Orders', Icon: PackageSearch }
+];
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeTab,
   setActiveTab,
   savedCount,
   onOpenSavedDrawer,
-  onTriggerAiGenerator
+  onCreateNewStamp
 }) => {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white/95 backdrop-blur-md transition-all h-[72px] flex items-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex items-center justify-between">
-        {/* Brand Logo */}
-        <div className="flex items-center gap-8">
-          <div
-            onClick={() => setActiveTab('explore')}
-            className="flex items-center gap-3 cursor-pointer group"
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-zinc-200 bg-white/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full h-14 md:h-[72px] flex items-center justify-between gap-4 md:gap-8">
+          {/* Zone 1: Brand Wordmark */}
+          <button
+            type="button"
+            onClick={() => setActiveTab('templates')}
+            className="flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 text-left min-h-[44px]"
           >
-            <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center shrink-0 group-hover:bg-gray-800 transition-colors">
-              <div className="w-4 h-4 border-2 border-white rounded-sm rotate-45" />
+            <div className="w-8 h-8 bg-zinc-950 rounded-md flex items-center justify-center shrink-0">
+              <Stamp className="w-4 h-4 text-white" />
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-bold tracking-tight uppercase text-black font-['Plus_Jakarta_Sans']">
-                Design<span className="text-gray-400 font-normal">.com</span>
-              </span>
-              <span className="hidden sm:inline-block text-[10px] font-bold tracking-widest uppercase bg-gray-100 text-gray-600 px-2 py-0.5 rounded">
-                AI Studio
-              </span>
-            </div>
-          </div>
+            <span className="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 whitespace-nowrap">
+              SIGNLOGO<span className="text-zinc-400 font-medium">.IN</span>
+            </span>
+          </button>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Zone 2: Desktop Single-line Navigation */}
+          <nav className="hidden md:flex items-center gap-6">
             <button
-              onClick={() => setActiveTab('explore')}
-              className={`px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors flex items-center gap-2 ${
-                activeTab === 'explore'
-                  ? 'bg-gray-100 text-black font-semibold'
-                  : 'text-gray-500 hover:text-black hover:bg-gray-50'
+              type="button"
+              onClick={() => setActiveTab('studio')}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'studio' ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950'
               }`}
             >
-              <Compass className="w-4 h-4 text-gray-400" />
-              Logo Templates
+              Stamp Studio
             </button>
 
             <button
-              onClick={() => setActiveTab('brandkit')}
-              className={`px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors flex items-center gap-2 ${
-                activeTab === 'brandkit'
-                  ? 'bg-gray-100 text-black font-semibold'
-                  : 'text-gray-500 hover:text-black hover:bg-gray-50'
+              type="button"
+              onClick={() => setActiveTab('templates')}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'templates' ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950'
               }`}
             >
-              <Layers className="w-4 h-4 text-gray-400" />
-              Brand Kits
+              Templates
             </button>
 
             <button
-              onClick={() => setActiveTab('mockups')}
-              className={`px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors flex items-center gap-2 ${
-                activeTab === 'mockups'
-                  ? 'bg-gray-100 text-black font-semibold'
-                  : 'text-gray-500 hover:text-black hover:bg-gray-50'
+              type="button"
+              onClick={() => setActiveTab('sizes')}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'sizes' ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950'
               }`}
             >
-              <Share2 className="w-4 h-4 text-gray-400" />
-              Product Mockups
+              Stamp Sizes
             </button>
 
             <button
-              onClick={() => setActiveTab('businesscards')}
-              className={`px-3.5 py-2 rounded-lg text-[14px] font-medium transition-colors flex items-center gap-2 ${
-                activeTab === 'businesscards'
-                  ? 'bg-gray-100 text-black font-semibold'
-                  : 'text-gray-500 hover:text-black hover:bg-gray-50'
+              type="button"
+              onClick={() => setActiveTab('previews')}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'previews' ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950'
               }`}
             >
-              <CreditCard className="w-4 h-4 text-gray-400" />
-              Business Cards
+              Paper Previews
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveTab('orders')}
+              className={`text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'orders' ? 'text-zinc-950 font-semibold' : 'text-zinc-500 hover:text-zinc-950'
+              }`}
+            >
+              Track Order
             </button>
           </nav>
-        </div>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-3">
-          {/* AI Generator Quick Trigger */}
-          <button
-            onClick={onTriggerAiGenerator}
-            className="text-[14px] font-semibold bg-black text-white px-5 py-2.5 rounded-lg hover:bg-gray-800 transition-all shadow-sm flex items-center gap-2 active:scale-98"
-          >
-            <Wand2 className="w-4 h-4" />
-            <span className="hidden sm:inline">AI Logo Maker</span>
-          </button>
+          {/* Zone 3: Saved & Primary CTA */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenSavedDrawer}
+              className="relative min-w-[40px] min-h-[40px] p-2 rounded-lg border border-zinc-200 text-zinc-700 hover:bg-zinc-50 hover:text-zinc-950 transition-colors flex items-center justify-center"
+              title="Saved Stamps"
+              aria-label="Saved Stamps"
+            >
+              <Heart className="w-4 h-4" />
+              {savedCount > 0 && (
+                <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-zinc-950 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  {savedCount}
+                </span>
+              )}
+            </button>
 
-          {/* Saved Favorites Drawer Button */}
-          <button
-            onClick={onOpenSavedDrawer}
-            className="relative p-2.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 hover:text-rose-600 transition-colors flex items-center justify-center"
-            title="Saved Logos"
-          >
-            <Heart className="w-5 h-5" />
-            {savedCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center shadow-sm">
-                {savedCount}
-              </span>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={onCreateNewStamp}
+              className="text-xs sm:text-sm font-semibold bg-zinc-950 text-white px-3.5 sm:px-4 min-h-[40px] rounded-lg hover:bg-zinc-800 transition-colors whitespace-nowrap"
+            >
+              Design Stamp
+            </button>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* Mobile Thumb-Zone Fixed Bottom Navigation Bar */}
+      <nav
+        aria-label="Mobile Navigation"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-zinc-200 grid grid-cols-5 h-[60px]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
+        {MOBILE_TABS.map(({ id, label, Icon }) => {
+          const isActive = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setActiveTab(id)}
+              className={`flex flex-col items-center justify-center gap-0.5 min-h-[44px] transition-colors active:bg-zinc-100 ${
+                isActive ? 'text-zinc-950 font-bold' : 'text-zinc-500 font-medium'
+              }`}
+            >
+              <Icon className="w-[18px] h-[18px]" strokeWidth={isActive ? 2.4 : 1.9} />
+              <span className="text-[10px] leading-none whitespace-nowrap">{label}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </>
   );
 };
